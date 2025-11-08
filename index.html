@@ -1,0 +1,301 @@
+ <!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Ankur's Portfolio</title>
+    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  
+    </head>
+  <body>
+   <div id="header-main">
+  <div class="container">
+    <nav>
+      <img src="images/ankur1.png" class="logo" />
+      <ul>
+        <li><a href="index.html" class="active">Home</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="services.html">Services</a></li>
+        <li><a href="portfolio.html">Portfolio</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </nav>
+
+    <div class="header-text">
+      <p class="role">Full Stack Software Developer</p>
+      <h1 class="intro">
+        Hi, I'm <span>Ankur Dawadi</span><br />
+        from Kathmandu, Nepal
+      </h1>
+      <p class="typed-text"></p>
+      <a href="#about" class="scroll-down">
+  <div class="mouse-scroll">
+    <div class="mouse">
+      <div class="wheel"></div>
+    </div>
+    <span class="scroll-text">Scroll to Explore</span>
+  </div>
+</a>
+
+      
+    </div>
+  </div>
+</div>
+
+
+    <!-- about section -->
+
+    <div id="about">
+      <div class="container">
+        <div class="row">
+          <div class="about-col-1">
+            <img src="images/ankur1.jpg" class="zoom-img" />
+          </div>
+          <div class="about-col-2">
+            <h1 class="about-heading">About Me</h1>
+            <p>
+              Hi, I'm Ankur Dawadi, a full-stack software developer with a
+              passion for building intuitive and efficient web applications.
+              With experience across both front-end and back-end technologies, I
+              enjoy turning ideas into seamless digital experiences. I
+              specialize in technologies like [list your key technologies, e.g.,
+              JavaScript, React, Node.js, etc.], and I'm always eager to learn
+              new tools and frameworks to solve real-world problems. When I'm
+              not coding, you'll find me exploring the latest trends in tech,
+              contributing to open-source projects, or collaborating with fellow
+              developers on innovative solutions. I believe in clean,
+              maintainable code and thrive on creating scalable solutions that
+              enhance user experiences. Feel free to check out my projects below
+              or get in touch if you'd like to collaborate!
+              <div class="tab-titles">
+                <p class="tab-links active-link" onclick="opentab('skills')">Skills</p>
+                <p class="tab-links" onclick="opentab('expereince')">Expereince</p>
+                <p class="tab-links" onclick="opentab('education')">Education</p>
+              </div>
+              <div class="tab-contents active-tab " id="skills"> 
+                <ul>
+                  <li> <span>UI/UX</span><br>Designing Web/App Interfaces </li>
+                  <li> <span>Web Development</span><br>Web App Development</li>
+                  <li> <span>Web GIS Application</span><br>Building GIS Application and GeoSpatial Queries </li>
+                  <li> <span>Epstopikexams</span><br>A full-stack online exam platform built with Laravel and React for EPS-TOPIK preparation, featuring mock tests, user analytics, and subscription-based access for students. </li>
+                  <li> <span>C Marga</span><br>A property management platform I developed using Laravel and React, featuring modules for managing listings, tenants, maintenance tasks, and real-time updates for property owners.</li>
+                </ul>
+              </div>
+              <div class="tab-contents" id="expereince">
+                <ul>
+                  <li> <span>2020-2021</span><br>Intern at Metahorizon Pvt. Ltd </li>
+                  <li> <span>2021-2022</span><br>Junior Software Developer at SDIC Nepal</li>
+                  <li> <span>2022-2023</span><br>Web GIS Application Team Leader at CSDS Pvt. Ltd.</li>  
+                  <li> <span>2022-2024</span><br>Working as a Senior Software Developer in CSDS Pvt. Ltd </li>
+                  <li> <span>2024-Current</span><br>Working as a Full Stack Developer in Nectar Digit Pvt. Ltd </li>
+                </ul>
+              </div>
+              <div class="tab-contents" id="education">
+                <ul>
+                  <li> <span>2012</span><br>HSEB From VS Niketan, Kathmandu </li>
+                  <li> <span>2013</span><br>Bachelor in Electrical and  Electronics from Oxford College of Engineering and Management, Gaindakot,Nawalparasi</li>
+                  <li> <span>2024</span><br>BSC CSIT(Cloud Engineering) from LBEF, Maitidevi</li>
+                   
+                </ul>
+              </div>
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+
+
+    <!-- ----sevices---->  
+  <div id="services">
+  <div class="container">
+    <h1 class="about-heading">My Services</h1>
+    <div class="services-list">  
+
+      <div>
+        <img src="images/frontend.jpg" height="50px" width="50px" alt="">
+        <h2>Front-End Development</h2>
+        <p>I create responsive and dynamic user interfaces using modern front-end technologies like HTML, CSS, JavaScript, and frameworks such as React or Vue. My focus is on delivering smooth interactions, intuitive navigation, and visually appealing layouts that provide a seamless user experience across all devices.</p>
+        <a href="services.html#frontend"> Learn More....</a>
+      </div>
+
+      <div>
+        <img src="images/backend.png" height="50px" width="50px" alt="">
+        <h2>Back-End Development</h2>
+        <p>I design and develop robust server-side applications using technologies like Node.js, Python and PHP. I focus on creating secure, scalable, and efficient APIs, handling databases, authentication, and business logic to ensure your application runs smoothly and reliably.</p>
+        <a href="services.html#backend"> Learn More....</a> 
+     </div>
+
+      <div>
+        <img src="images/fullstack.png" height="50px" width="50px" alt="">
+        <h2>Full Stack Development</h2>
+        <p>As a Full Stack Developer, I combine front-end and back-end expertise to build complete web applications. From designing the user interface to implementing server logic and database management, I ensure your application is fully functional, responsive, and optimized for performance, delivering end-to-end solutions that meet business needs.</p>
+        <a href="services.html#fullstack"> Learn More....</a>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+
+<!-- --------portfolio--------> 
+
+<div id="portfolio">
+  <div class="container">
+    <h1 class="about-heading">My Work</h1>
+    <div class="work-list">
+      <div class="work">
+        <img src="images/eps.png" >
+        <div class="layer">
+          <div class="works">
+           <h3>Epstopik Exams</h3>
+            <p>Epstopik is an online learning and test preparation platform designed for Korean language learners preparing for the EPS-TOPIK exam. It features interactive mock tests, result tracking, and a user-friendly interface built with modern web technologies to enhance accessibility and engagement.</p>
+          </div>
+          </div>
+      </div>
+
+      <div class="work">
+        <img src="images/cmarga.jpg" >
+        <div class="layer">
+          <div class="works">
+          <h3>  C Marga</h3>
+            <p>CMarga is a property management and real estate platform developed to simplify the process of buying, selling, and renting properties. It offers a clean interface, real-time property listings, and admin control panels for managing clients, agents, and assets efficiently.</p>
+
+        </div>
+       </div>
+      </div>
+      <div class="work">
+        <img src="images/nrna.jpg" >
+        <div class="layer">
+          <div class="works">
+          <h3>nrna.org</h3>
+              <p>NRNA.org is a multi-tenant web application built for the Non-Resident Nepali Association. The system supports multiple branches and user roles under one centralized platform, enabling seamless data sharing, event management, and communication between global chapters using a scalable and secure architecture.</p>
+          </div>
+       </div>
+       </div>
+      </div>
+
+    </div>
+
+    <a href="portfolio.html" class="btn"> See More</a>
+  </div>
+</div>
+
+
+
+
+
+<!-- Contact -->
+<div id="contact">
+  <div class="container">
+    <div class="row">
+      <div class="contact-left">
+        <h1 class="about-heading">Contact Me</h1>
+        <p> <i class="fa-solid fa-paper-plane"></i> candypunkid@gmail.com</p>
+        <p> <i class="fa-solid fa-phone"></i>9849375973</p>
+        <div class="social-icons">
+          <a href="#"><i class="fa-brands fa-facebook"></i></a>
+          <a href="#"><i class="fa-brands fa-instagram"></i></a>
+          <a href="#"><i class="fa-brands fa-twitter"></i></a>
+          <a href="#"><i class="fa-brands fa-youtube"></i></a>
+        </div>
+        <a href="images/cv.docx" download class="btn btn2">Download CV</a>
+      </div>
+      <div class="contact-right">
+        <form>
+          <input type="text" name="Name" placeholder=" Your Name" required>
+          <input type="email" name="Email" placeholder="Your Email" required>
+          <textarea name="Message" rows="6" placeholder="Message"></textarea>
+          <input type="submit" class="btn btn2 " value="Submit">
+        </form>
+      </div>
+    </div>
+  </div>
+   <div class="copyright">
+    <p> Copyright<i class="fa-solid fa-copyright"></i> Ankur Dawadi 2024 Made with <i class="fa-solid fa-heart"></i> All Rights Reserved </p>
+   </div>
+</div>
+
+
+
+
+
+    <script>
+      var tablinks=document.getElementsByClassName("tab-links");
+      var tabcontents=document.getElementsByClassName("tab-contents");
+      function opentab(tabname ) {
+          for(tablink of tablinks){
+            tablink.classList.remove("active-link");
+          }        
+          for(tabcontent of tabcontents){
+            tabcontent.classList.remove("active-tab");
+          }        
+          event.currentTarget.classList.add("active-link")
+          document.getElementById(tabname).classList.add("active-tab")
+      }
+    </script>
+  <script>
+  // Smooth, Elegant Typing Effect ✨
+  const phrases = [
+    "I build modern web apps.",
+    "I craft beautiful digital experiences.",
+    "I turn ideas into reality through code.",
+    "I love solving problems with technology."
+  ];
+
+  let i = 0, j = 0;
+  let currentPhrase = [];
+  let isDeleting = false;
+  const typedText = document.querySelector(".typed-text");
+  const cursorBlink = "|"; // you can replace this with a styled span if you want
+
+  function typeEffect() {
+    // Smooth fade-in/out for each letter
+    typedText.style.transition = "opacity 0.2s ease-in-out";
+    typedText.textContent = currentPhrase.join("") + cursorBlink;
+
+    if (i < phrases.length) {
+      if (!isDeleting && j <= phrases[i].length) {
+        currentPhrase.push(phrases[i][j]);
+        j++;
+      }
+
+      if (isDeleting && j >= 0) {
+        currentPhrase.pop();
+        j--;
+      }
+
+      // When full phrase is typed
+      if (j === phrases[i].length) {
+        isDeleting = true;
+        setTimeout(typeEffect, 1500); // Pause before deleting
+        return;
+      }
+
+      // When phrase is deleted completely
+      if (isDeleting && j === 0) {
+        isDeleting = false;
+        i++;
+        if (i === phrases.length) i = 0; // loop
+      }
+    }
+
+    // Smooth realistic typing speeds
+    const typingSpeed = isDeleting
+      ? Math.random() * (120 - 80) + 80 // delete slower
+      : Math.random() * (180 - 130) + 130; // type slower
+
+    setTimeout(typeEffect, typingSpeed);
+  }
+
+  // Add fade-in effect when the first phrase starts
+  setTimeout(() => {
+    typedText.style.opacity = "1";
+    typeEffect();
+  }, 1000);
+</script>
+
+
+  </body>
+</html>

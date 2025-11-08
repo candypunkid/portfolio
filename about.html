@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>About Me | Ankur Dawadi</title>
+    <link rel="stylesheet" href="style.css" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+    />
+
+    <style>
+      html {
+        scroll-behavior: smooth;
+      }
+
+      /* ==== Particle Background ==== */
+      #particles-js {
+        position: absolute;
+        width: 100%;
+        height: 100%;
+        top: 0;
+        left: 0;
+        z-index: 1;
+      }
+
+      /* ==== Header Styling ==== */
+      #header {
+        position: relative;
+        height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        overflow: hidden;
+        color: #fff;
+        z-index: 2;
+      }
+
+      nav {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 20px 0;
+        position: relative;
+        z-index: 3;
+      }
+
+      nav ul {
+        display: flex;
+        list-style: none;
+        gap: 25px;
+      }
+
+      nav ul li a {
+        color: #fff;
+        text-decoration: none;
+        font-weight: 500;
+        transition: 0.3s;
+      }
+
+      nav ul li a:hover,
+      nav ul li a.active {
+        color: #ff004f;
+      }
+
+      /* Header Text */
+      .header-text {
+        position: relative;
+        z-index: 3;
+        max-width: 800px;
+        text-align: center;
+        color: #fff;
+        animation: fadeInUp 1.2s ease forwards;
+      }
+
+      .header-text h1 {
+        font-size: 3rem;
+        margin-bottom: 20px;
+        font-weight: 700;
+        letter-spacing: 1px;
+        text-shadow: 0 5px 15px rgba(0, 0, 0, 0.5);
+      }
+
+      .header-text h1 span {
+        color: #ff004f;
+      }
+
+      .header-text p {
+        font-size: 1.2rem;
+        line-height: 1.8;
+        color: #f0f0f0;
+        background: rgba(255, 255, 255, 0.05);
+        padding: 20px 30px;
+        border-radius: 20px;
+        backdrop-filter: blur(10px);
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.4);
+        transition: transform 0.6s ease, box-shadow 0.6s ease;
+        animation: float 3s ease-in-out infinite alternate,
+          fadeInUp 1.8s ease forwards;
+      }
+
+      .header-text p:hover {
+        transform: translateY(-5px) scale(1.02);
+        box-shadow: 0 15px 35px rgba(255, 0, 79, 0.5);
+      }
+
+      @keyframes fadeInUp {
+        0% {
+          opacity: 0;
+          transform: translateY(40px);
+        }
+        100% {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      /* ==== About Section ==== */
+      #about {
+        position: relative;
+        padding: 120px 0;
+        background: #0d0d0d;
+        color: #ccc;
+        z-index: 2;
+      }
+
+      #about .container {
+        max-width: 1200px;
+        margin: auto;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 60px;
+        align-items: center;
+      }
+
+      .about-col-1 img {
+        width: 100%;
+        border-radius: 20px;
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
+        transition: transform 0.5s ease;
+      }
+
+      .about-col-1 img:hover {
+        transform: scale(1.05);
+      }
+
+      .about-col-2 {
+        flex: 1;
+      }
+
+      .about-heading {
+        text-align: center;
+        font-size: 36px;
+        margin-bottom: 40px;
+        color: #fff;
+        position: relative;
+      }
+
+      .about-heading::after {
+        content: "";
+        width: 80px;
+        height: 3px;
+        background: #ff004f;
+        display: block;
+        margin: 15px auto 0;
+        border-radius: 5px;
+      }
+
+      .tab-titles {
+        display: flex;
+        gap: 20px;
+        justify-content: center;
+        margin-top: 30px;
+        flex-wrap: wrap;
+      }
+
+      .tab-titles p {
+        cursor: pointer;
+        padding: 10px 20px;
+        border-radius: 30px;
+        border: 1px solid #ff004f;
+        color: #ff004f;
+        transition: 0.3s;
+      }
+
+      .tab-titles p.active-link,
+      .tab-titles p:hover {
+        background: #ff004f;
+        color: #fff;
+      }
+
+      .tab-contents {
+        display: none;
+        margin-top: 20px;
+      }
+      .tab-contents.active-tab {
+        display: block;
+      }
+
+      /* Tab content fade-in animation */
+      .tab-contents ul {
+        list-style: none;
+        padding: 0;
+      }
+      .tab-contents ul li {
+        margin-bottom: 20px;
+        opacity: 0;
+        transform: translateY(20px);
+        transition: all 0.5s ease;
+      }
+      .tab-contents ul li.show {
+        opacity: 1;
+        transform: translateY(0);
+      }
+      .tab-contents ul li span {
+        font-weight: 600;
+        color: #ff004f;
+      }
+
+      @media (max-width: 900px) {
+        #about .container {
+          flex-direction: column;
+          text-align: center;
+        }
+        .about-col-1 img {
+          max-width: 400px;
+          margin: auto;
+        }
+      }
+
+      /* Footer */
+      .copyright {
+        text-align: center;
+        padding: 20px 0;
+        background: #0d0d0d;
+        color: #ccc;
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Particle Background -->
+    <div id="particles-js"></div>
+
+    <!-- Header -->
+    <div id="header">
+      <div class="container">
+        <nav>
+          <img src="images/ankur1.png" class="logo" />
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html" class="active">About</a></li>
+            <li><a href="services.html">Services</a></li>
+            <li><a href="portfolio.html">Portfolio</a></li>
+            <li><a href="contact.html">Contact</a></li>
+          </ul>
+        </nav>
+
+        <div class="header-text">
+          <h1>About <span>Me</span></h1>
+          <p>
+            Learn more about my skills, experience, and education as a Full
+            Stack Developer.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- About Section -->
+    <div id="about">
+      <div class="container">
+        <div class="about-col-1">
+          <img src="images/ankur1.jpg" alt="Ankur Dawadi" />
+        </div>
+        <div class="about-col-2">
+          <h1 class="about-heading">About Me</h1>
+          <p>
+            Hi, I'm Ankur Dawadi, a full-stack developer with experience in
+            front-end and back-end technologies. I create efficient, scalable,
+            and responsive web apps.
+          </p>
+
+          <div class="tab-titles">
+            <p class="tab-links active-link" onclick="opentab('skills')">
+              Skills
+            </p>
+            <p class="tab-links" onclick="opentab('experience')">Experience</p>
+            <p class="tab-links" onclick="opentab('education')">Education</p>
+          </div>
+
+          <div class="tab-contents active-tab" id="skills">
+            <ul>
+              <li><span>UI/UX</span><br />Designing Web/App Interfaces</li>
+              <li>
+                <span>Web Development</span><br />Front-end & Back-end
+                development
+              </li>
+              <li>
+                <span>Web GIS Application</span><br />Building GIS apps &
+                geospatial queries
+              </li>
+              <li>
+                <span>Epstopik Exams</span><br />Online exam platform with
+                Laravel & React
+              </li>
+              <li>
+                <span>C Marga</span><br />Property management platform with
+                Laravel & React
+              </li>
+            </ul>
+          </div>
+
+          <div class="tab-contents" id="experience">
+            <ul>
+              <li>
+                <span>2020-2021</span><br />Intern at Metahorizon Pvt. Ltd
+              </li>
+              <li>
+                <span>2021-2022</span><br />Junior Software Developer at SDIC
+                Nepal
+              </li>
+              <li>
+                <span>2022-2023</span><br />Web GIS Application Team Leader at
+                CSDS Pvt. Ltd.
+              </li>
+              <li>
+                <span>2022-2024</span><br />Senior Software Developer at CSDS
+                Pvt. Ltd.
+              </li>
+              <li>
+                <span>2024-Present</span><br />Full Stack Developer at Nectar
+                Digit Pvt. Ltd.
+              </li>
+            </ul>
+          </div>
+
+          <div class="tab-contents" id="education">
+            <ul>
+              <li><span>2012</span><br />HSEB from VS Niketan, Kathmandu</li>
+              <li>
+                <span>2013</span><br />Bachelor in Electrical & Electronics from
+                Oxford College, Gaindakot
+              </li>
+              <li>
+                <span>2024</span><br />BSC CSIT (Cloud Engineering) from LBEF,
+                Maitidevi
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Footer -->
+    <div class="copyright">
+      <p>
+        Copyright <i class="fa-solid fa-copyright"></i> Ankur Dawadi 2024 | Made
+        with <i class="fa-solid fa-heart"></i> All Rights Reserved
+      </p>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/particles.js"></script>
+    <script>
+      /* ==== Particles JS ==== */
+      particlesJS("particles-js", {
+        particles: {
+          number: { value: 80, density: { enable: true, value_area: 800 } },
+          color: { value: "#ff004f" },
+          shape: { type: "circle" },
+          opacity: { value: 0.5, random: true },
+          size: { value: 3, random: true },
+          line_linked: {
+            enable: true,
+            distance: 150,
+            color: "#ff004f",
+            opacity: 0.4,
+            width: 1,
+          },
+          move: {
+            enable: true,
+            speed: 2,
+            direction: "none",
+            random: false,
+            straight: false,
+          },
+        },
+        interactivity: {
+          detect_on: "canvas",
+          events: {
+            onhover: { enable: true, mode: "grab" },
+            onclick: { enable: true, mode: "push" },
+          },
+          modes: {
+            grab: { distance: 140, line_linked: { opacity: 0.8 } },
+            push: { particles_nb: 4 },
+          },
+        },
+        retina_detect: true,
+      });
+
+      // Tab switching with fade-in animation
+      var tablinks = document.getElementsByClassName("tab-links");
+      var tabcontents = document.getElementsByClassName("tab-contents");
+
+      function opentab(tabname) {
+        for (tablink of tablinks) tablink.classList.remove("active-link");
+        for (tabcontent of tabcontents) {
+          tabcontent.classList.remove("active-tab");
+          const items = tabcontent.querySelectorAll("li");
+          items.forEach((item) => item.classList.remove("show"));
+        }
+        event.currentTarget.classList.add("active-link");
+        const activeTab = document.getElementById(tabname);
+        activeTab.classList.add("active-tab");
+        const tabItems = activeTab.querySelectorAll("li");
+        tabItems.forEach((item, index) =>
+          setTimeout(() => item.classList.add("show"), index * 150)
+        );
+      }
+
+      document.addEventListener("DOMContentLoaded", () => {
+        const initialItems = document.querySelectorAll("#skills li");
+        initialItems.forEach((item, index) =>
+          setTimeout(() => item.classList.add("show"), index * 150)
+        );
+      });
+    </script>
+  </body>
+</html>

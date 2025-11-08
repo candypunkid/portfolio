@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Portfolio | Ankur Dawadi</title>
+    <link rel="stylesheet" href="style.css" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+    />
+    <style>
+      html {
+        scroll-behavior: smooth;
+      }
+
+      /* ==== Particle Background ==== */
+      #particles-js {
+        position: absolute;
+        width: 100%;
+        height: 100%;
+        top: 0;
+        left: 0;
+        z-index: 1;
+      }
+
+      /* ==== Header Styling ==== */
+      #header {
+        position: relative;
+        height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        overflow: hidden;
+        color: #fff;
+        z-index: 2;
+      }
+
+      .container {
+        width: 90%;
+        max-width: 1200px;
+        margin: auto;
+        position: relative;
+        z-index: 3;
+      }
+
+      nav {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 20px 0;
+        position: relative;
+        z-index: 3;
+      }
+
+      nav ul {
+        display: flex;
+        list-style: none;
+        gap: 25px;
+      }
+
+      nav ul li a {
+        color: #fff;
+        text-decoration: none;
+        font-weight: 500;
+        transition: 0.3s;
+      }
+
+      nav ul li a:hover,
+      nav ul li a.active {
+        color: #ff004f;
+      }
+
+      /* Header Text */
+      .header-text {
+        position: relative;
+        z-index: 3;
+        max-width: 800px;
+        text-align: center;
+        color: #fff;
+        animation: fadeInUp 1.2s ease forwards;
+      }
+
+      .header-text h1 {
+        font-size: 3rem;
+        margin-bottom: 20px;
+        font-weight: 700;
+        letter-spacing: 1px;
+        text-shadow: 0 5px 15px rgba(0, 0, 0, 0.5);
+      }
+
+      .header-text h1 span {
+        color: #ff004f;
+      }
+
+      .header-text p {
+        font-size: 1.2rem;
+        line-height: 1.8;
+        color: #f0f0f0;
+        background: rgba(255, 255, 255, 0.05);
+        padding: 20px 30px;
+        border-radius: 20px;
+        backdrop-filter: blur(10px);
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.4);
+        transition: transform 0.6s ease, box-shadow 0.6s ease;
+        animation: float 3s ease-in-out infinite alternate,
+          fadeInUp 1.8s ease forwards;
+      }
+
+      .header-text p:hover {
+        transform: translateY(-5px) scale(1.02);
+        box-shadow: 0 15px 35px rgba(255, 0, 79, 0.5);
+      }
+
+      @keyframes fadeInUp {
+        0% {
+          opacity: 0;
+          transform: translateY(40px);
+        }
+        100% {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      @keyframes float {
+        0% {
+          transform: translateY(0px);
+        }
+        100% {
+          transform: translateY(-10px);
+        }
+      }
+
+      /* ==== Project Section ==== */
+      .project-section {
+        position: relative;
+        padding: 120px 0;
+        overflow: hidden;
+      }
+
+      .project-section:nth-child(even) {
+        background: #0d0d0d;
+      }
+
+      .project-section h1 {
+        font-size: 36px;
+        text-align: center;
+        color: #fff;
+        margin-bottom: 60px;
+        position: relative;
+      }
+
+      .project-section h1::after {
+        content: "";
+        width: 80px;
+        height: 3px;
+        background: #ff004f;
+        display: block;
+        margin: 15px auto 0;
+        border-radius: 5px;
+      }
+
+      .project-content {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 60px;
+        opacity: 0;
+        transform: translateY(60px);
+        transition: all 0.8s ease;
+      }
+
+      .project-content.show {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      .project-content img {
+        width: 420px;
+        border-radius: 20px;
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
+        transition: transform 0.6s ease, box-shadow 0.6s ease;
+      }
+
+      .project-content img:hover {
+        transform: scale(1.05) rotate(2deg);
+        box-shadow: 0 20px 40px rgba(255, 0, 79, 0.3);
+      }
+
+      .project-content .text {
+        flex: 1;
+        background: rgba(255, 255, 255, 0.05);
+        backdrop-filter: blur(10px);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        border-radius: 20px;
+        padding: 30px 40px;
+        color: #ccc;
+        line-height: 1.8;
+        transition: transform 0.5s ease;
+      }
+
+      .project-content .text:hover {
+        transform: translateY(-5px);
+      }
+
+      .project-content .text h2 {
+        color: #ff004f;
+        margin-bottom: 15px;
+        font-size: 26px;
+      }
+
+      .project-content .text p {
+        margin-bottom: 15px;
+        font-size: 16px;
+      }
+
+      .back-top {
+        text-align: center;
+        margin-top: 40px;
+      }
+
+      .back-top a {
+        color: #ff004f;
+        text-decoration: none;
+        border: 1px solid #ff004f;
+        padding: 10px 25px;
+        border-radius: 30px;
+        transition: all 0.4s ease;
+      }
+
+      .back-top a:hover {
+        background: #ff004f;
+        color: #fff;
+      }
+
+      .copyright {
+        text-align: center;
+        padding: 20px 0;
+        background: #0d0d0d;
+        color: #ccc;
+      }
+
+      @media (max-width: 900px) {
+        .project-content {
+          flex-direction: column;
+          text-align: center;
+        }
+        .project-content img {
+          width: 100%;
+          max-width: 420px;
+        }
+        .project-content .text {
+          padding: 25px;
+        }
+        .header-text h1 {
+          font-size: 2.2rem;
+        }
+        .header-text p {
+          font-size: 1rem;
+          padding: 15px 20px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Particle Background -->
+    <div id="particles-js"></div>
+
+    <!-- Header -->
+    <div id="header">
+      <div class="container">
+        <nav>
+          <img src="images/ankur1.png" class="logo" />
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="services.html">Services</a></li>
+            <li><a href="portfolio.html" class="active">Portfolio</a></li>
+            <li><a href="contact.html">Contact</a></li>
+          </ul>
+        </nav>
+        <div class="header-text">
+          <h1>My <span>Work</span></h1>
+          <p>Discover some of my most exciting and impactful projects</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Projects -->
+    <div id="epstopik" class="project-section">
+      <div class="container">
+        <h1>Epstopik Exams</h1>
+        <div class="project-content">
+          <img src="images/eps.png" alt="Epstopik Project" />
+          <div class="text">
+            <h2>EPS-TOPIK Online Exam Platform</h2>
+            <p>
+              Epstopik is an interactive web-based learning and test preparation
+              platform tailored for EPS-TOPIK aspirants. It provides mock tests,
+              user analytics, real-time performance tracking, and an intuitive
+              dashboard for students.
+            </p>
+            <p>
+              Built with Laravel and React, this project ensures a smooth,
+              responsive experience with fast load times and detailed insights
+              for learners to improve their scores effectively.
+            </p>
+          </div>
+        </div>
+        <div class="back-top"><a href="#header">↑ Back to Top</a></div>
+      </div>
+    </div>
+
+    <div id="cmarga" class="project-section">
+      <div class="container">
+        <h1>CMarga</h1>
+        <div class="project-content">
+          <img src="images/cmarga.jpg" alt="CMarga Project" />
+          <div class="text">
+            <h2>Property Management Platform</h2>
+            <p>
+              CMarga is a comprehensive property management and real estate
+              platform that streamlines the process of listing, renting, and
+              selling properties. It empowers admins, agents, and users with
+              real-time updates and secure data handling.
+            </p>
+            <p>
+              Developed with Laravel, React, and MySQL, the platform features
+              dynamic dashboards, property insights, and smooth UI transitions
+              for a next-gen real estate experience.
+            </p>
+          </div>
+        </div>
+        <div class="back-top"><a href="#header">↑ Back to Top</a></div>
+      </div>
+    </div>
+
+    <div id="nrna" class="project-section">
+      <div class="container">
+        <h1>NRNA.org</h1>
+        <div class="project-content">
+          <img src="images/nrna.jpg" alt="NRNA Project" />
+          <div class="text">
+            <h2>Multi-Tenant Global Association Platform</h2>
+            <p>
+              NRNA.org is a multi-tenant web solution built for the Non-Resident
+              Nepali Association, connecting members and organizations across
+              the globe. It supports multi-level user roles, branch management,
+              and event coordination.
+            </p>
+            <p>
+              Designed for scalability and security, this platform uses modern
+              full-stack technologies to ensure a unified experience for global
+              users and administrators alike.
+            </p>
+          </div>
+        </div>
+        <div class="back-top"><a href="#header">↑ Back to Top</a></div>
+      </div>
+    </div>
+
+    <div class="copyright">
+      <p>
+        Copyright <i class="fa-solid fa-copyright"></i>
+        Ankur Dawadi 2024 | Made with
+        <i class="fa-solid fa-heart"></i> All Rights Reserved
+      </p>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/particles.js"></script>
+    <script>
+      // Particles.js configuration (same as About page)
+      particlesJS("particles-js", {
+        particles: {
+          number: { value: 80, density: { enable: true, value_area: 800 } },
+          color: { value: "#ff004f" },
+          shape: { type: "circle" },
+          opacity: { value: 0.5, random: true },
+          size: { value: 3, random: true },
+          line_linked: {
+            enable: true,
+            distance: 150,
+            color: "#ff004f",
+            opacity: 0.4,
+            width: 1,
+          },
+          move: {
+            enable: true,
+            speed: 2,
+            direction: "none",
+            random: false,
+            straight: false,
+          },
+        },
+        interactivity: {
+          detect_on: "canvas",
+          events: {
+            onhover: { enable: true, mode: "grab" },
+            onclick: { enable: true, mode: "push" },
+          },
+          modes: {
+            grab: { distance: 140, line_linked: { opacity: 0.8 } },
+            push: { particles_nb: 4 },
+          },
+        },
+        retina_detect: true,
+      });
+
+      // Intersection Observer for fade-in
+      const projects = document.querySelectorAll(".project-content");
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) entry.target.classList.add("show");
+          });
+        },
+        { threshold: 0.2 }
+      );
+      projects.forEach((p) => observer.observe(p));
+    </script>
+  </body>
+</html>

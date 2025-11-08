@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Services | Ankur Dawadi</title>
+    <link rel="stylesheet" href="style.css" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+    />
+    <style>
+      html {
+        scroll-behavior: smooth;
+      }
+
+      /* ==== Header Styling ==== */
+      #header {
+        position: relative;
+        height: 100vh;
+        background: url("images/your-background.jpg") center/cover no-repeat;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        overflow: hidden;
+      }
+
+      /* Particle container */
+      #particles-js {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        z-index: 1;
+      }
+
+      /* Overlay for readability */
+      #header::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(0, 0, 0, 0); /* Removed dimming */
+        z-index: 2;
+      }
+
+      .container {
+        width: 90%;
+        max-width: 1200px;
+        margin: auto;
+      }
+
+      nav {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 20px 0;
+        position: relative;
+        z-index: 3;
+      }
+
+      nav ul {
+        display: flex;
+        list-style: none;
+        gap: 25px;
+      }
+
+      nav ul li a {
+        color: #fff;
+        text-decoration: none;
+        font-weight: 500;
+        transition: 0.3s;
+      }
+
+      nav ul li a:hover,
+      nav ul li a.active {
+        color: #ff004f;
+      }
+
+      /* Header Text */
+      .header-text {
+        position: relative;
+        z-index: 3;
+        max-width: 800px;
+        text-align: center;
+        color: #fff;
+        animation: fadeInUp 1.2s ease forwards;
+      }
+
+      .header-text h1 {
+        font-size: 3rem;
+        margin-bottom: 20px;
+        font-weight: 700;
+        letter-spacing: 1px;
+        text-shadow: 0 5px 15px rgba(0, 0, 0, 0.5);
+      }
+
+      .header-text h1 span {
+        color: #ff004f;
+      }
+
+      .header-text p {
+        font-size: 1.2rem;
+        line-height: 1.8;
+        color: #f0f0f0;
+        background: rgba(255, 255, 255, 0.05);
+        padding: 20px 30px;
+        border-radius: 20px;
+        backdrop-filter: blur(10px);
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.4);
+        transition: transform 0.6s ease, box-shadow 0.6s ease;
+        animation: float 3s ease-in-out infinite alternate,
+          fadeInUp 1.8s ease forwards;
+      }
+
+      .header-text p:hover {
+        transform: translateY(-5px) scale(1.02);
+        box-shadow: 0 15px 35px rgba(255, 0, 79, 0.5);
+      }
+
+      @keyframes fadeInUp {
+        0% {
+          opacity: 0;
+          transform: translateY(40px);
+        }
+        100% {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      @keyframes float {
+        0% {
+          transform: translateY(0px);
+        }
+        100% {
+          transform: translateY(-10px);
+        }
+      }
+
+      /* ==== Services Section ==== */
+      .service-section {
+        position: relative;
+        padding: 120px 0;
+        overflow: hidden;
+      }
+
+      .service-section:nth-child(even) {
+        background: #0d0d0d;
+      }
+
+      .service-section h1 {
+        font-size: 36px;
+        text-align: center;
+        color: #fff;
+        margin-bottom: 60px;
+        position: relative;
+      }
+
+      .service-section h1::after {
+        content: "";
+        width: 80px;
+        height: 3px;
+        background: #ff004f;
+        display: block;
+        margin: 15px auto 0;
+        border-radius: 5px;
+      }
+
+      .service-content {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 60px;
+        transition: all 0.6s ease-in-out;
+        opacity: 0;
+        transform: translateY(60px);
+      }
+
+      .service-content.show {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      .service-content img {
+        width: 400px;
+        border-radius: 20px;
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
+        transition: transform 0.6s ease, box-shadow 0.6s ease;
+      }
+
+      .service-content img:hover {
+        transform: scale(1.05) rotate(2deg);
+        box-shadow: 0 20px 40px rgba(255, 0, 79, 0.3);
+      }
+
+      .service-content .text {
+        flex: 1;
+        background: rgba(255, 255, 255, 0.05);
+        backdrop-filter: blur(10px);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        border-radius: 20px;
+        padding: 30px 40px;
+        color: #ccc;
+        line-height: 1.8;
+        transition: transform 0.5s ease;
+      }
+
+      .service-content .text:hover {
+        transform: translateY(-5px);
+      }
+
+      .service-content .text p {
+        margin-bottom: 15px;
+        font-size: 16px;
+      }
+
+      .back-top {
+        text-align: center;
+        margin-top: 40px;
+      }
+
+      .back-top a {
+        color: #ff004f;
+        text-decoration: none;
+        border: 1px solid #ff004f;
+        padding: 10px 25px;
+        border-radius: 30px;
+        transition: all 0.4s ease;
+      }
+
+      .back-top a:hover {
+        background: #ff004f;
+        color: #fff;
+      }
+
+      .copyright {
+        text-align: center;
+        padding: 20px 0;
+        background: #0d0d0d;
+        color: #ccc;
+      }
+
+      @media (max-width: 900px) {
+        .service-content {
+          flex-direction: column;
+          text-align: center;
+        }
+        .service-content img {
+          width: 100%;
+          max-width: 400px;
+        }
+        .service-content .text {
+          padding: 25px;
+        }
+        .header-text h1 {
+          font-size: 2.2rem;
+        }
+        .header-text p {
+          font-size: 1rem;
+          padding: 15px 20px;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <!-- Header -->
+    <div id="header">
+      <!-- Particles.js container -->
+      <div id="particles-js"></div>
+      <div class="container">
+        <nav>
+          <img src="images/ankur1.png" class="logo" />
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="services.html" class="active">Services</a></li>
+            <li><a href="portfolio.html">Portfolio</a></li>
+            <li><a href="contact.html">Contact</a></li>
+          </ul>
+        </nav>
+        <div class="header-text">
+          <h1>My <span>Services</span></h1>
+          <p>
+            Turning imagination into interactive digital experiences that
+            inspire users and empower businesses. Every project I build combines
+            design elegance, performance, and purpose-driven functionality.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Services Sections -->
+    <div id="frontend" class="service-section">
+      <div class="container">
+        <h1>Front-End Development</h1>
+        <div class="service-content">
+          <img src="images/frontend.jpg" alt="Front-End Development" />
+          <div class="text">
+            <p>
+              I design sleek, interactive, and user-centered interfaces using
+              React, Vue, and pure JavaScript. Every layout I create is built to
+              deliver an exceptional experience across all devices.
+            </p>
+            <p>
+              I focus on accessibility, micro-animations, and smooth
+              interactions that make websites come alive—ensuring both beauty
+              and usability in every project.
+            </p>
+          </div>
+        </div>
+        <div class="back-top"><a href="#header">↑ Back to Top</a></div>
+      </div>
+    </div>
+
+    <div id="backend" class="service-section">
+      <div class="container">
+        <h1>Back-End Development</h1>
+        <div class="service-content">
+          <img src="images/backend.png" alt="Back-End Development" />
+          <div class="text">
+            <p>
+              I build powerful, secure, and scalable back-end systems using
+              Node.js, Laravel, and Python. My APIs connect seamlessly with the
+              front end, ensuring performance and data consistency.
+            </p>
+            <p>
+              From authentication and database optimization to third-party
+              integrations, I handle the logic that keeps your app running
+              fast—day and night.
+            </p>
+          </div>
+        </div>
+        <div class="back-top"><a href="#header">↑ Back to Top</a></div>
+      </div>
+    </div>
+
+    <div id="fullstack" class="service-section">
+      <div class="container">
+        <h1>Full Stack Development</h1>
+        <div class="service-content">
+          <img src="images/fullstack.png" alt="Full Stack Development" />
+          <div class="text">
+            <p>
+              As a Full Stack Developer, I bridge design and
+              functionality—building complete web apps from concept to
+              deployment. I create modern, cloud-ready apps with elegant UI and
+              rock-solid back ends.
+            </p>
+            <p>
+              I bring everything together—React, Node.js, APIs, databases, and
+              server deployments—to deliver complete, high-performance digital
+              products.
+            </p>
+          </div>
+        </div>
+        <div class="back-top"><a href="#header">↑ Back to Top</a></div>
+      </div>
+    </div>
+
+    <div class="copyright">
+      <p>
+        Copyright <i class="fa-solid fa-copyright"></i>
+        Ankur Dawadi 2024 | Made with
+        <i class="fa-solid fa-heart"></i> All Rights Reserved
+      </p>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/particles.js"></script>
+    <script>
+      // Intersection Observer for fade-in
+      const sections = document.querySelectorAll(".service-content");
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) entry.target.classList.add("show");
+          });
+        },
+        { threshold: 0.2 }
+      );
+      sections.forEach((section) => observer.observe(section));
+
+      // Particles.js configuration (same as About/Portfolio)
+      particlesJS("particles-js", {
+        particles: {
+          number: { value: 80, density: { enable: true, value_area: 800 } },
+          color: { value: "#ff004f" },
+          shape: { type: "circle" },
+          opacity: { value: 0.5, random: true },
+          size: { value: 3, random: true },
+          line_linked: {
+            enable: true,
+            distance: 150,
+            color: "#ff004f",
+            opacity: 0.4,
+            width: 1,
+          },
+          move: {
+            enable: true,
+            speed: 2,
+            direction: "none",
+            random: false,
+            straight: false,
+          },
+        },
+        interactivity: {
+          detect_on: "canvas",
+          events: {
+            onhover: { enable: true, mode: "grab" },
+            onclick: { enable: true, mode: "push" },
+          },
+          modes: {
+            grab: { distance: 140, line_linked: { opacity: 0.8 } },
+            push: { particles_nb: 4 },
+          },
+        },
+        retina_detect: true,
+      });
+    </script>
+  </body>
+</html>
